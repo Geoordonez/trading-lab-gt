@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Montserrat:wght@600;700&display=swap">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -23,9 +23,10 @@
     </a>
     <nav aria-label="Principal">
       <a href="#leccion">Primera lección</a>
+      <a href="#calculadora">Calculadora</a>
       <a href="#cursos">Cursos</a>
       <a href="#senales">Señales</a>
-      <a href="#preguntas">Preguntas</a>
+      <a href="#precios">Precios</a>
     </nav>
     <a class="btn btn-s" href="#telegram" data-telegram>Telegram</a>
   </div>
@@ -73,7 +74,34 @@
     </div>
   </section>
 
-  <section class="sec alt" id="cursos">
+  <section class="sec alt" id="calculadora">
+    <div class="wrap">
+      <h2>Calculadora de riesgo beneficio</h2>
+      <p class="intro">Antes de entrar, revisa cuánto puedes perder y cuánto buscas ganar. Cambia los números por los de tu operación.</p>
+      <div class="calc">
+        <form id="calc" novalidate>
+          <label>Capital de la cuenta (USD)<input name="capital" type="number" inputmode="decimal" min="0" step="any" value="1000"></label>
+          <label>Riesgo por operación (%)<input name="risk" type="number" inputmode="decimal" min="0" max="100" step="any" value="1"></label>
+          <label>Precio de entrada<input name="entry" type="number" inputmode="decimal" min="0" step="any" value="1.0670"></label>
+          <label>Stop loss<input name="stop" type="number" inputmode="decimal" min="0" step="any" value="1.0645"></label>
+          <label>Take profit<input name="target" type="number" inputmode="decimal" min="0" step="any" value="1.0720"></label>
+        </form>
+        <div class="result">
+          <p class="side" id="cSide" aria-live="polite"></p>
+          <p class="ratio" id="cRatio"></p>
+          <div class="bar" aria-hidden="true"><span id="cBarLoss"></span><span id="cBarGain"></span></div>
+          <dl class="pair">
+            <div><dt>Arriesgas</dt><dd id="cLoss"></dd></div>
+            <div><dt>Buscas ganar</dt><dd id="cGain"></dd></div>
+          </dl>
+          <p id="cNote"></p>
+        </div>
+      </div>
+      <p class="fine">Cálculo educativo. No incluye spread, comisiones ni deslizamiento.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="cursos">
     <div class="wrap">
       <h2>Lo que vas a estudiar</h2>
       <p class="intro">Los cursos son en línea y siguen un orden: primero entiendes el mercado, luego operas.</p>
@@ -86,26 +114,69 @@
     </div>
   </section>
 
-  <section class="sec" id="senales">
+  <section class="sec alt" id="senales">
     <div class="wrap signals">
-      <div>
-        <h2>Señales que puedes entender</h2>
-        <p>Una señal es una idea de operación con sus niveles definidos. Sabes dónde se entra, dónde se corta la pérdida y dónde se toma la ganancia.</p>
-        <p>Úsalas para practicar lo que ves en los cursos. La decisión de operar siempre es tuya.</p>
-        <a class="btn" href="#telegram" data-telegram>Recibir señales en Telegram</a>
+      <div class="sig-text">
+        <h2>Así se ve una señal en el canal</h2>
+        <p>Cada señal llega a Telegram con el par, la dirección, la entrada, el stop loss y los take profit. Después recibes el seguimiento hasta que se cierra.</p>
+        <p>También publicamos las que tocan stop. Una pérdida controlada es parte del trabajo.</p>
+        <p class="sig-price"><strong>Q300 al mes.</strong> <a href="#precios">Ver en dólares, USDT y bitcoin</a></p>
+        <a class="btn" href="#telegram" data-telegram>Entrar al canal de señales</a>
       </div>
-      <figure class="ticket">
-        <figcaption>Ejemplo ilustrativo, no es una señal real</figcaption>
-        <div class="ladder">
-          <div class="zone gain"></div><div class="zone loss"></div>
-          <dl>
-            <div><dt>Toma de ganancia</dt><dd>104.00</dd></div>
-            <div><dt>Entrada (compra)</dt><dd>100.00</dd></div>
-            <div><dt>Stop de pérdida</dt><dd>98.00</dd></div>
-          </dl>
+      <figure class="tg">
+        <div class="tg-top"><img src="img/toro.webp" alt="" width="44" height="38"><div><b>Trading Lab GT | Señales</b><span>canal privado</span></div></div>
+        <div class="tg-body">
+          <div class="msg" id="m1">
+            <p><b>🟢 EURUSD | COMPRA</b></p>
+            <dl><div><dt>Entrada</dt><dd>1.0670</dd></div><div><dt>Stop loss</dt><dd>1.0645</dd></div><div><dt>TP1</dt><dd>1.0695</dd></div><div><dt>TP2</dt><dd>1.0720</dd></div></dl>
+            <p>Riesgo: 1% de la cuenta</p><time>08:12</time>
+          </div>
+          <div class="msg"><blockquote><b>EURUSD | COMPRA</b>Entrada 1.0670</blockquote><p>✅ TP1 alcanzado, +25 pips. Cierra la mitad y mueve el stop a la entrada.</p><time>09:47</time></div>
+          <div class="msg"><blockquote><b>EURUSD | COMPRA</b>Entrada 1.0670</blockquote><p>✅ TP2 alcanzado, +50 pips. Operación cerrada.</p><time>11:30</time></div>
+          <div class="msg">
+            <p><b>🔴 GBPUSD | VENTA</b></p>
+            <dl><div><dt>Entrada</dt><dd>1.2775</dd></div><div><dt>Stop loss</dt><dd>1.2800</dd></div><div><dt>TP1</dt><dd>1.2750</dd></div><div><dt>TP2</dt><dd>1.2725</dd></div></dl>
+            <p>Riesgo: 1% de la cuenta</p><time>12:05</time>
+          </div>
+          <div class="msg"><blockquote><b>GBPUSD | VENTA</b>Entrada 1.2775</blockquote><p>❌ Stop alcanzado, −25 pips. Operación cerrada, pérdida de 1%.</p><time>13:22</time></div>
+          <div class="msg"><p><b>📊 Cierre del día</b></p><p>Operaciones: 2<br>Ganadas: 1<br>Perdidas: 1</p><time>16:00</time></div>
         </div>
-        <p>Arriesga 2 puntos para buscar 4.</p>
+        <figcaption>Ejemplo del formato. No son señales ni resultados reales.</figcaption>
       </figure>
+    </div>
+  </section>
+
+  <section class="sec" id="precios">
+    <div class="wrap">
+      <h2>Precios mensuales</h2>
+      <p class="intro">Pagas mes a mes, en la moneda que prefieras. Las conversiones se actualizan solas con el mercado.</p>
+      <div class="plans">
+        <article data-price="100" data-base="USD">
+          <h3>Cursos</h3>
+          <p class="amount">$100 <span>al mes</span></p>
+          <dl class="conv"></dl>
+          <p>Para aprender desde los fundamentos y avanzar en orden.</p>
+        </article>
+        <article data-price="300" data-base="GTQ">
+          <h3>Canal de señales</h3>
+          <p class="amount">Q300 <span>al mes</span></p>
+          <dl class="conv"></dl>
+          <p>Acceso al canal privado de Telegram, con señales y seguimiento.</p>
+        </article>
+        <article data-price="200" data-base="USD">
+          <h3>Clases 1 a 1</h3>
+          <p class="amount">$200 <span>al mes</span></p>
+          <dl class="conv"></dl>
+          <p>Para quien ya opera y quiere pulir temas específicos. No son clases desde cero.</p>
+        </article>
+      </div>
+      <p class="rate" id="rate">Consultando el tipo de cambio…</p>
+      <div class="pay">
+        <h3>Formas de pago</h3>
+        <ul><li>Tarjeta de crédito</li><li>Transferencia bancaria</li><li>USDT</li><li>Bitcoin</li></ul>
+        <p>En esta página no se cobra nada. El pago se coordina por Telegram y ahí se confirma el monto final, porque tu banco puede usar otro tipo de cambio.</p>
+        <a class="btn" href="#telegram" data-telegram>Inscribirme por Telegram</a>
+      </div>
     </div>
   </section>
 
@@ -113,10 +184,10 @@
     <div class="wrap faq">
       <h2>Preguntas frecuentes</h2>
       <div>
-        <details><summary>¿Necesito experiencia?</summary><p>No. Los cursos empiezan desde los fundamentos.</p></details>
+        <details><summary>¿Necesito experiencia?</summary><p>Para los cursos, no: empiezan desde los fundamentos. Las clases 1 a 1 sí son para personas que ya saben y quieren pulir temas.</p></details>
         <details><summary>¿Las clases son presenciales?</summary><p>No, la academia es digital. Solo necesitas internet y una computadora o un celular.</p></details>
         <details><summary>¿Me garantizan ganancias?</summary><p>No, y desconfía de quien lo haga. En el trading se puede perder dinero; por eso la gestión de riesgo es parte de los cursos.</p></details>
-        <details><summary>¿Cómo me inscribo?</summary><p>Por Telegram. Ahí te damos la información de los cursos y de las señales.</p></details>
+        <details><summary>¿Cómo me inscribo?</summary><p>Por Telegram. Ahí eliges el curso, el canal de señales o las clases 1 a 1 y coordinas el pago.</p></details>
       </div>
     </div>
   </section>
@@ -138,6 +209,6 @@
 </footer>
 
 <div class="toast" id="toast" role="status"></div>
-<script src="script.js"></script>
+<script src="script.js?v=2"></script>
 </body>
 </html>
