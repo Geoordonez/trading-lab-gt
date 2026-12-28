@@ -290,27 +290,20 @@ async function getRates() {
     return valid({ ...fx.rates, USDT: 1 / crypto.tether.usd, BTC: 1 / crypto.bitcoin.usd });
   }
 }
-const COINS = { USD: ["Dólares", 2], GTQ: ["Quetzales", 2], USDT: ["USDT", 2], BTC: ["Bitcoin", 6] };
+const COINS = { GTQ: ["Quetzales", 2], USDT: ["USDT", 2], BTC: ["Bitcoin", 6] };
 function money(n, coin) {
   const d = COINS[coin][1];
   const up = Math.ceil(n * 10 ** d - 1e-6) / 10 ** d; // redondea hacia arriba
   const t = up.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
-  return coin === "USD" ? `$${t}` : coin === "GTQ" ? `Q${t}` : `${t} ${coin}`;
+  return coin === "GTQ" ? `Q${t}` : `${t} ${coin}`;
 }
-// El precio grande siempre va en dólares. El canal vale Q300 fijos, así que su monto en dólares se mueve.
+// Todos los precios están fijos en dólares; las demás monedas se calculan
 function drawPrices(rates) {
-  const all = { USD: 1, ...rates };
-  const convert = (el, c) => {
-    const base = el.dataset.base;
-    if (c === base) return money(+el.dataset.price, c);
-    return rates ? money((el.dataset.price / all[base]) * all[c] * (1 + MARGEN_CAMBIO / 100), c) : "–";
-  };
   document.querySelectorAll("[data-price]").forEach((el) => {
-    el.querySelector(".conv").innerHTML = ["GTQ", "USDT", "BTC"].map((c) => `<div><dt>${COINS[c][0]}</dt><dd>${convert(el, c)}</dd></div>`).join("");
-    if (el.dataset.base === "GTQ") {
-      const big = rates ? convert(el, "USD") : `Q${el.dataset.price}`;
-      document.querySelectorAll("[data-signal-usd]").forEach((s) => { s.textContent = big; });
-    }
+    el.querySelector(".conv").innerHTML = ["GTQ", "USDT", "BTC"].map((c) => {
+      const n = el.dataset.price * (rates?.[c] ?? 0) * (1 + MARGEN_CAMBIO / 100);
+      return `<div><dt>${COINS[c][0]}</dt><dd>${rates ? money(n, c) : "–"}</dd></div>`;
+    }).join("");
   });
 }
 // Tarjeta de precios del inicio: el mismo precio va pasando por cada moneda
@@ -323,7 +316,34 @@ function flipPrice() {
   void el.offsetWidth; // reinicia la animación
   el.classList.add("in");
 }
-setInterval(() => { if (!document.hidden) { flipAt++; flipPrice(); } }, 2400);
+setInterval(() => { if (!document.hidden) { flipAt++; flipPrice(); } }, 1700);
+
+// Tarjeta de herramientas: la relación y la barra cambian solas
+let ratioAt = 1;
+setInterval(() => {
+  if (document.hidden) return;
+  const r = [1, 2, 3, 4][ratioAt++ % 4];
+  const lo = 160 / (1 + r);
+  $("rText").textContent = `1 : ${r}`;
+  $("rLo").style.width = `${lo}px`;
+  $("rGa").style.x = `${23 + lo}px`;
+  $("rGa").style.width = `${160 - lo}px`;
+}, 1500);
+
+// Las tarjetas se inclinan siguiendo el mouse
+if (matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) {
+  document.querySelectorAll(".doors a").forEach((card) => {
+    card.addEventListener("pointermove", (e) => {
+      const b = card.getBoundingClientRect();
+      card.style.setProperty("--ry", `${((e.clientX - b.left) / b.width - 0.5) * 14}deg`);
+      card.style.setProperty("--rx", `${(0.5 - (e.clientY - b.top) / b.height) * 12}deg`);
+    });
+    card.addEventListener("pointerleave", () => {
+      card.style.setProperty("--rx", "0deg");
+      card.style.setProperty("--ry", "0deg");
+    });
+  });
+}
 
 let lastOk = 0;
 async function refreshRates() {
@@ -355,28 +375,28 @@ getJSON("https://api.coinbase.com/v2/currencies/crypto").then(({ data }) => {
 setInterval(() => { if (!document.hidden) refreshRates(); }, 60000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshRates(); });
 
-// Franja decorativa de velas en la portada (no son datos reales)
+// Franja decorativa de velas en la portada (no son datos reales). Se repite sin cortes.
+let tapeWidth = 0;
 function drawTape() {
   const svg = $("tape");
   const w = svg.clientWidth, h = svg.clientHeight, step = 20;
-  if (!w) return; // la pestaña de inicio está oculta
+  if (!w || w === tapeWidth) return; // oculta o sin cambios
+  tapeWidth = w;
   let seed = 11;
   const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const n = Math.ceil(w / step);
-  let level = 0.25, out = "";
-  for (let i = 0; i < n; i++) {
-    const target = 0.25 + 0.4 * (i / n) + 0.13 * Math.sin(i / 4);
-    const next = target + (rnd() - 0.5) * 0.16;
-    const top = Math.max(level, next), bot = Math.min(level, next);
-    const Y = (v) => (h * (1 - v)).toFixed(1);
-    const x = i * step + 10;
-    const c = next >= level ? "up" : "dn";
-    out += `<g class="${c}"><line x1="${x}" x2="${x}" y1="${Y(top + rnd() * 0.12)}" y2="${Y(bot - rnd() * 0.12)}"/>` +
+  const n = Math.ceil(w / step) + 1;
+  const wave = (i, k) => Math.sin((2 * Math.PI * k * i) / n);
+  const closes = Array.from({ length: n }, (_, i) => 0.48 + 0.17 * wave(i, 1) + 0.1 * wave(i, 4) + (rnd() - 0.5) * 0.16);
+  const Y = (v) => (h * (1 - v)).toFixed(1);
+  const candles = closes.map((close, i) => {
+    const open = closes[(i + n - 1) % n];
+    const top = Math.max(open, close), bot = Math.min(open, close), x = i * step + 10;
+    return `<g class="${close >= open ? "up" : "dn"}"><line x1="${x}" x2="${x}" y1="${Y(top + rnd() * 0.12)}" y2="${Y(bot - rnd() * 0.12)}"/>` +
       `<rect x="${x - 5}" y="${Y(top)}" width="10" height="${Math.max((top - bot) * h, 2).toFixed(1)}" rx="1.5"/></g>`;
-    level = next;
-  }
+  }).join("");
+  const period = n * step;
   svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
-  svg.innerHTML = out;
+  svg.innerHTML = `<g class="run" style="--w:${-period}px;animation-duration:${period / 32}s">${candles}<g transform="translate(${period} 0)">${candles}</g></g>`;
 }
 drawTape();
 addEventListener("resize", drawTape);

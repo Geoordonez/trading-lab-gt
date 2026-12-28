@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Montserrat:wght@600;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=5">
+<link rel="stylesheet" href="styles.css?v=6">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -63,7 +63,7 @@
         <b>Señales</b><span>Mira cómo llega una señal al canal y cómo se le da seguimiento.</span>
       </a>
       <a href="#herramientas">
-        <svg class="art a-ratio" viewBox="0 0 200 110" aria-hidden="true"><text x="100" y="56" text-anchor="middle">1 : 2</text><rect class="lo" x="17" y="76" width="52" height="14" rx="3"/><rect class="ga" x="75" y="75" width="108" height="16" rx="3"/></svg>
+        <svg class="art a-ratio" viewBox="0 0 200 110" aria-hidden="true"><text x="100" y="56" text-anchor="middle" id="rText">1 : 2</text><rect id="rLo" class="lo" x="17" y="76" width="52" height="14" rx="3"/><rect id="rGa" class="ga" x="75" y="75" width="108" height="16" rx="3"/></svg>
         <b>Herramientas</b><span>Calcula riesgo, beneficio y lotes en más de 600 pares.</span>
       </a>
       <a href="#precios">
@@ -128,7 +128,7 @@
         <h1 class="title" tabindex="-1">Así se ve una señal en el canal</h1>
         <p>Cada señal llega a Telegram con el par, la dirección, la entrada, el stop loss y los take profit. Después recibes el seguimiento hasta que se cierra.</p>
         <p>También publicamos las que tocan stop. Una pérdida controlada es parte del trabajo.</p>
-        <p class="sig-price"><strong><span data-signal-usd>$–</span> al mes.</strong> <a href="#precios">Ver en quetzales, USDT y bitcoin</a></p>
+        <p class="sig-price"><strong>$40 al mes.</strong> <a href="#precios">Ver en quetzales, USDT y bitcoin</a></p>
         <a class="btn" href="#telegram" data-telegram>Entrar al canal de señales</a>
       </div>
       <figure class="tg">
@@ -198,19 +198,19 @@
       <h1 class="title" tabindex="-1">Precios mensuales</h1>
       <p class="intro">Pagas mes a mes, en la moneda que prefieras. Las conversiones se actualizan solas con el mercado.</p>
       <div class="plans">
-        <article data-price="100" data-base="USD">
+        <article data-price="100">
           <h3>Cursos</h3>
           <p class="amount">$100 <span>al mes</span></p>
           <dl class="conv"></dl>
           <p>Para aprender desde los fundamentos y avanzar en orden.</p>
         </article>
-        <article data-price="300" data-base="GTQ">
+        <article data-price="40">
           <h3>Canal de señales</h3>
-          <p class="amount"><b data-signal-usd>$–</b> <span>al mes</span></p>
+          <p class="amount">$40 <span>al mes</span></p>
           <dl class="conv"></dl>
           <p>Acceso al canal privado de Telegram, con señales y seguimiento.</p>
         </article>
-        <article data-price="200" data-base="USD">
+        <article data-price="200">
           <h3>Clases 1 a 1</h3>
           <p class="amount">$200 <span>al mes</span></p>
           <dl class="conv"></dl>
@@ -248,6 +248,6 @@
 </footer>
 
 <div class="toast" id="toast" role="status"></div>
-<script src="script.js?v=5"></script>
+<script src="script.js?v=6"></script>
 </body>
 </html>
