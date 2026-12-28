@@ -10,7 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Montserrat:wght@600;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=4">
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -22,10 +23,10 @@
       <span>Trading Lab <b>GT</b></span>
     </a>
     <nav aria-label="Principal">
-      <a href="#leccion">Primera lección</a>
-      <a href="#calculadora">Calculadora</a>
+      <a href="#inicio">Inicio</a>
       <a href="#cursos">Cursos</a>
       <a href="#senales">Señales</a>
+      <a href="#herramientas">Herramientas</a>
       <a href="#precios">Precios</a>
     </nav>
     <a class="btn btn-s" href="#telegram" data-telegram>Telegram</a>
@@ -33,6 +34,7 @@
 </header>
 
 <main id="contenido">
+  <div class="view" data-view="inicio" data-title="Inicio">
   <section class="hero" id="inicio">
     <div class="wrap hero-in">
       <div>
@@ -40,15 +42,37 @@
         <p class="lead">Trading Lab es una academia digital de trading. Tomas los cursos, recibes señales y entiendes el porqué de cada operación.</p>
         <div class="acts">
           <a class="btn" href="#telegram" data-telegram>Entrar al Telegram</a>
-          <a class="link" href="#leccion">Probar la primera lección</a>
+          <a class="link" href="#cursos">Ver los cursos</a>
         </div>
       </div>
       <img class="mark" src="img/toro.webp" alt="Logo de Trading Lab: un toro con la silueta de un oso en su lomo" width="930" height="805">
     </div>
     <svg class="tape" id="tape" aria-hidden="true" preserveAspectRatio="none"></svg>
   </section>
+  <section class="doors" aria-label="Secciones">
+    <div class="wrap">
+      <a href="#cursos"><b>Cursos</b><span>Qué vas a estudiar, en orden, y una primera lección para probar.</span></a>
+      <a href="#senales"><b>Señales</b><span>Cómo se ve una señal en el canal de Telegram.</span></a>
+      <a href="#herramientas"><b>Herramientas</b><span>Calculadora de riesgo beneficio con todos los pares.</span></a>
+      <a href="#precios"><b>Precios</b><span>Mensualidades, formas de pago y preguntas frecuentes.</span></a>
+    </div>
+  </section>
+  </div>
 
-  <section class="sec" id="leccion">
+  <div class="view" data-view="cursos" data-title="Cursos">
+  <section class="sec" id="cursos">
+    <div class="wrap">
+      <h1 class="title" tabindex="-1">Lo que vas a estudiar</h1>
+      <p class="intro">Los cursos son en línea y siguen un orden: primero entiendes el mercado, luego operas.</p>
+      <ol class="path">
+        <li><h3>Fundamentos</h3><p>Qué es el trading, qué se opera y cómo funcionan las órdenes y las plataformas.</p></li>
+        <li><h3>Análisis técnico</h3><p>Velas, tendencias, soportes y resistencias para leer una gráfica con criterio.</p></li>
+        <li><h3>Gestión de riesgo</h3><p>Cuánto arriesgar, dónde poner el stop y cuándo es mejor no entrar.</p></li>
+        <li><h3>Plan y disciplina</h3><p>Tu propio plan de trading, tu bitácora y el control de las emociones.</p></li>
+      </ol>
+    </div>
+  </section>
+  <section class="sec alt" id="leccion">
     <div class="wrap lesson">
       <div>
         <h2>Tu primera lección: una vela</h2>
@@ -73,10 +97,53 @@
       </svg>
     </div>
   </section>
-
-  <section class="sec alt" id="calculadora">
+  <section class="end" id="telegram">
     <div class="wrap">
-      <h2>Calculadora de riesgo beneficio</h2>
+      <h2>Empieza por el canal de Telegram</h2>
+      <p>Pregunta por los cursos, resuelve tus dudas y conoce las señales.</p>
+      <a class="btn" href="#telegram" data-telegram>Entrar al Telegram</a>
+    </div>
+  </section>
+  </div>
+
+  <div class="view" data-view="senales" data-title="Señales">
+  <section class="sec" id="senales">
+    <div class="wrap signals">
+      <div class="sig-text">
+        <h1 class="title" tabindex="-1">Así se ve una señal en el canal</h1>
+        <p>Cada señal llega a Telegram con el par, la dirección, la entrada, el stop loss y los take profit. Después recibes el seguimiento hasta que se cierra.</p>
+        <p>También publicamos las que tocan stop. Una pérdida controlada es parte del trabajo.</p>
+        <p class="sig-price"><strong><span data-signal-usd>$–</span> al mes.</strong> <a href="#precios">Ver en quetzales, USDT y bitcoin</a></p>
+        <a class="btn" href="#telegram" data-telegram>Entrar al canal de señales</a>
+      </div>
+      <figure class="tg">
+        <div class="tg-top"><img src="img/toro.webp" alt="" width="44" height="38"><div><b>Trading Lab GT | Señales</b><span>canal privado</span></div></div>
+        <div class="tg-body">
+          <div class="msg" id="m1">
+            <p><b>🟢 EURUSD | COMPRA</b></p>
+            <dl><div><dt>Entrada</dt><dd>1.0670</dd></div><div><dt>Stop loss</dt><dd>1.0645</dd></div><div><dt>TP1</dt><dd>1.0695</dd></div><div><dt>TP2</dt><dd>1.0720</dd></div></dl>
+            <p>Riesgo: 1% de la cuenta</p><time>08:12</time>
+          </div>
+          <div class="msg"><blockquote><b>EURUSD | COMPRA</b>Entrada 1.0670</blockquote><p>✅ TP1 alcanzado, +25 pips. Cierra la mitad y mueve el stop a la entrada.</p><time>09:47</time></div>
+          <div class="msg"><blockquote><b>EURUSD | COMPRA</b>Entrada 1.0670</blockquote><p>✅ TP2 alcanzado, +50 pips. Operación cerrada.</p><time>11:30</time></div>
+          <div class="msg">
+            <p><b>🔴 GBPUSD | VENTA</b></p>
+            <dl><div><dt>Entrada</dt><dd>1.2775</dd></div><div><dt>Stop loss</dt><dd>1.2800</dd></div><div><dt>TP1</dt><dd>1.2750</dd></div><div><dt>TP2</dt><dd>1.2725</dd></div></dl>
+            <p>Riesgo: 1% de la cuenta</p><time>12:05</time>
+          </div>
+          <div class="msg"><blockquote><b>GBPUSD | VENTA</b>Entrada 1.2775</blockquote><p>❌ Stop alcanzado, −25 pips. Operación cerrada, pérdida de 1%.</p><time>13:22</time></div>
+          <div class="msg"><p><b>📊 Cierre del día</b></p><p>Operaciones: 2<br>Ganadas: 1<br>Perdidas: 1</p><time>16:00</time></div>
+        </div>
+        <figcaption>Ejemplo del formato. No son señales ni resultados reales.</figcaption>
+      </figure>
+    </div>
+  </section>
+  </div>
+
+  <div class="view" data-view="herramientas" data-title="Herramientas">
+  <section class="sec" id="calculadora">
+    <div class="wrap">
+      <h1 class="title" tabindex="-1">Calculadora de riesgo beneficio</h1>
       <p class="intro">Antes de entrar, revisa cuánto puedes perder y cuánto buscas ganar. Cambia los números por los de tu operación.</p>
       <div class="calc">
         <form id="calc" novalidate autocomplete="off">
@@ -108,55 +175,12 @@
       <p class="fine">Cálculo educativo para cuentas en dólares. No incluye spread, comisiones ni deslizamiento. El precio de tu broker puede variar un poco, igual que el tamaño de su lote.</p>
     </div>
   </section>
+  </div>
 
-  <section class="sec" id="cursos">
-    <div class="wrap">
-      <h2>Lo que vas a estudiar</h2>
-      <p class="intro">Los cursos son en línea y siguen un orden: primero entiendes el mercado, luego operas.</p>
-      <ol class="path">
-        <li><h3>Fundamentos</h3><p>Qué es el trading, qué se opera y cómo funcionan las órdenes y las plataformas.</p></li>
-        <li><h3>Análisis técnico</h3><p>Velas, tendencias, soportes y resistencias para leer una gráfica con criterio.</p></li>
-        <li><h3>Gestión de riesgo</h3><p>Cuánto arriesgar, dónde poner el stop y cuándo es mejor no entrar.</p></li>
-        <li><h3>Plan y disciplina</h3><p>Tu propio plan de trading, tu bitácora y el control de las emociones.</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="sec alt" id="senales">
-    <div class="wrap signals">
-      <div class="sig-text">
-        <h2>Así se ve una señal en el canal</h2>
-        <p>Cada señal llega a Telegram con el par, la dirección, la entrada, el stop loss y los take profit. Después recibes el seguimiento hasta que se cierra.</p>
-        <p>También publicamos las que tocan stop. Una pérdida controlada es parte del trabajo.</p>
-        <p class="sig-price"><strong><span data-signal-usd>$–</span> al mes.</strong> <a href="#precios">Ver en quetzales, USDT y bitcoin</a></p>
-        <a class="btn" href="#telegram" data-telegram>Entrar al canal de señales</a>
-      </div>
-      <figure class="tg">
-        <div class="tg-top"><img src="img/toro.webp" alt="" width="44" height="38"><div><b>Trading Lab GT | Señales</b><span>canal privado</span></div></div>
-        <div class="tg-body">
-          <div class="msg" id="m1">
-            <p><b>🟢 EURUSD | COMPRA</b></p>
-            <dl><div><dt>Entrada</dt><dd>1.0670</dd></div><div><dt>Stop loss</dt><dd>1.0645</dd></div><div><dt>TP1</dt><dd>1.0695</dd></div><div><dt>TP2</dt><dd>1.0720</dd></div></dl>
-            <p>Riesgo: 1% de la cuenta</p><time>08:12</time>
-          </div>
-          <div class="msg"><blockquote><b>EURUSD | COMPRA</b>Entrada 1.0670</blockquote><p>✅ TP1 alcanzado, +25 pips. Cierra la mitad y mueve el stop a la entrada.</p><time>09:47</time></div>
-          <div class="msg"><blockquote><b>EURUSD | COMPRA</b>Entrada 1.0670</blockquote><p>✅ TP2 alcanzado, +50 pips. Operación cerrada.</p><time>11:30</time></div>
-          <div class="msg">
-            <p><b>🔴 GBPUSD | VENTA</b></p>
-            <dl><div><dt>Entrada</dt><dd>1.2775</dd></div><div><dt>Stop loss</dt><dd>1.2800</dd></div><div><dt>TP1</dt><dd>1.2750</dd></div><div><dt>TP2</dt><dd>1.2725</dd></div></dl>
-            <p>Riesgo: 1% de la cuenta</p><time>12:05</time>
-          </div>
-          <div class="msg"><blockquote><b>GBPUSD | VENTA</b>Entrada 1.2775</blockquote><p>❌ Stop alcanzado, −25 pips. Operación cerrada, pérdida de 1%.</p><time>13:22</time></div>
-          <div class="msg"><p><b>📊 Cierre del día</b></p><p>Operaciones: 2<br>Ganadas: 1<br>Perdidas: 1</p><time>16:00</time></div>
-        </div>
-        <figcaption>Ejemplo del formato. No son señales ni resultados reales.</figcaption>
-      </figure>
-    </div>
-  </section>
-
+  <div class="view" data-view="precios" data-title="Precios">
   <section class="sec" id="precios">
     <div class="wrap">
-      <h2>Precios mensuales</h2>
+      <h1 class="title" tabindex="-1">Precios mensuales</h1>
       <p class="intro">Pagas mes a mes, en la moneda que prefieras. Las conversiones se actualizan solas con el mercado.</p>
       <div class="plans">
         <article data-price="100" data-base="USD">
@@ -187,7 +211,6 @@
       </div>
     </div>
   </section>
-
   <section class="sec alt" id="preguntas">
     <div class="wrap faq">
       <h2>Preguntas frecuentes</h2>
@@ -199,14 +222,7 @@
       </div>
     </div>
   </section>
-
-  <section class="end" id="telegram">
-    <div class="wrap">
-      <h2>Empieza por el canal de Telegram</h2>
-      <p>Pregunta por los cursos, resuelve tus dudas y conoce las señales.</p>
-      <a class="btn" href="#telegram" data-telegram>Entrar al Telegram</a>
-    </div>
-  </section>
+  </div>
 </main>
 
 <footer>
@@ -217,6 +233,6 @@
 </footer>
 
 <div class="toast" id="toast" role="status"></div>
-<script src="script.js?v=3"></script>
+<script src="script.js?v=4"></script>
 </body>
 </html>

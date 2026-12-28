@@ -346,6 +346,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) refr
 function drawTape() {
   const svg = $("tape");
   const w = svg.clientWidth, h = svg.clientHeight, step = 20;
+  if (!w) return; // la pestaña de inicio está oculta
   let seed = 11;
   const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const n = Math.ceil(w / step);
@@ -366,3 +367,26 @@ function drawTape() {
 }
 drawTape();
 addEventListener("resize", drawTape);
+
+// Pestañas: cada una tiene su enlace directo, por ejemplo #cursos o #herramientas
+const views = [...document.querySelectorAll(".view")];
+const baseTitle = document.title;
+function showView(first) {
+  const id = decodeURIComponent(location.hash.slice(1)) || "inicio";
+  let view = views.find((v) => v.dataset.view === id);
+  const inner = view ? null : document.getElementById(id); // enlaces a una parte, como #calculadora
+  view ??= inner?.closest(".view") ?? views[0];
+  const name = view.dataset.view;
+  views.forEach((v) => v.classList.toggle("on", v === view));
+  document.querySelectorAll("nav a").forEach((a) => {
+    if (a.hash === `#${name}`) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+  });
+  document.title = name === "inicio" ? baseTitle : `${view.dataset.title} | Trading Lab GT`;
+  if (name === "inicio") drawTape();
+  if (inner && view.contains(inner)) inner.scrollIntoView();
+  else scrollTo(0, 0);
+  if (!first) view.querySelector("h1[tabindex]")?.focus({ preventScroll: true });
+}
+addEventListener("hashchange", () => showView(false));
+showView(true);
