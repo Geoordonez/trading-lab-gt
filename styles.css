@@ -79,16 +79,26 @@ input[type=range] { width: 100%; max-width: 420px; height: 44px; accent-color: v
 .calc { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 6rem); align-items: center; }
 .calc form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
 .calc label { display: flex; flex-direction: column; justify-content: flex-end; gap: .4rem; font-size: .97rem; color: var(--muted); }
-.calc label:nth-child(3) { grid-column: 1 / -1; }
+.calc form > label:nth-of-type(3), .pairbox { grid-column: 1 / -1; }
+.pairbox { position: relative; }
+.pairbox label { margin-bottom: .4rem; }
+#pairList { position: absolute; z-index: 5; left: 0; right: 0; top: 5.2rem; max-height: 320px; overflow-y: auto; overscroll-behavior: contain; list-style: none; padding: .4rem; margin: 0; background: #1a1622; border: 1px solid #453a56; border-radius: 8px; box-shadow: 0 14px 30px rgb(0 0 0 / .5); }
+#pairList [role=option] { display: flex; justify-content: space-between; gap: 1rem; padding: .55rem .7rem; border-radius: 6px; cursor: pointer; font-weight: 600; }
+#pairList [role=option] span { font-weight: 400; font-size: .92rem; color: var(--muted); text-align: right; }
+#pairList [aria-selected=true], #pairList [role=option]:hover { background: #33274a; }
+#pairList .grp { padding: .7rem .7rem .25rem; font-size: .88rem; color: var(--violet); }
+.live { margin-top: .45rem; font-size: .95rem; font-variant-numeric: tabular-nums; }
+.live button { background: none; border: 0; padding: .3rem 0; margin-left: .5rem; color: var(--text); font: inherit; text-decoration: underline; text-decoration-color: var(--violet); text-underline-offset: 4px; cursor: pointer; }
 .calc input { width: 100%; min-height: 48px; padding: .5rem .9rem; background: var(--bg); color: var(--text); border: 1px solid #453a56; border-radius: 8px; font: 600 1.08rem "Figtree", sans-serif; font-variant-numeric: tabular-nums; }
 .ratio { font: 700 clamp(2.8rem, 6vw, 4.2rem)/1.1 var(--head); color: var(--text); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
 .bar { display: flex; gap: 4px; height: 14px; margin: 1.1rem 0 1.4rem; }
 .bar span { flex: 1 1 0; min-width: 4px; border-radius: 3px; transition: flex-grow .25s; }
 .bar span:first-child { border: 2px solid #857a96; }
 .bar span:last-child { background: #9a3fd6; }
-.pair { display: flex; gap: 3rem; margin-bottom: 1.1rem; }
+.pair { display: flex; flex-wrap: wrap; gap: 1rem 2.4rem; margin-bottom: 1.1rem; }
 .pair dd { font-size: 1.5rem; }
 .result { min-height: 330px; }
+#cDist { color: var(--text); margin-bottom: .5rem; }
 #cNote { min-height: 5em; }
 .fine { font-size: .92rem; margin-top: 2rem; }
 
@@ -115,6 +125,7 @@ input[type=range] { width: 100%; max-width: 420px; height: 44px; accent-color: v
 .plans article:first-child { padding-left: 0; }
 .plans article:last-child { padding-right: 0; }
 .amount { font: 700 2.7rem/1.2 var(--head); color: var(--text); letter-spacing: -.03em; }
+.amount b { font-weight: inherit; }
 .amount span { font: 400 1.05rem "Figtree", sans-serif; letter-spacing: 0; color: var(--muted); }
 .conv { margin: 1rem 0 1.2rem; min-height: 6.9rem; }
 .conv div { display: flex; justify-content: space-between; gap: 1rem; padding: .28rem 0; }

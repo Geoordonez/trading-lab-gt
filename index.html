@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Montserrat:wght@600;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=2">
+<link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -79,7 +79,13 @@
       <h2>Calculadora de riesgo beneficio</h2>
       <p class="intro">Antes de entrar, revisa cuánto puedes perder y cuánto buscas ganar. Cambia los números por los de tu operación.</p>
       <div class="calc">
-        <form id="calc" novalidate>
+        <form id="calc" novalidate autocomplete="off">
+          <div class="pairbox">
+            <label for="pair">Par</label>
+            <input id="pair" type="text" role="combobox" aria-expanded="false" aria-controls="pairList" aria-autocomplete="list" autocapitalize="characters" spellcheck="false" placeholder="Busca: EURUSD, oro, yen, bitcoin" value="EURUSD">
+            <ul id="pairList" role="listbox" aria-label="Pares disponibles" hidden></ul>
+            <p class="live"><span id="pairLive">Consultando precio…</span> <button type="button" id="pairUse" hidden>Usar precio actual</button></p>
+          </div>
           <label>Capital de la cuenta (USD)<input name="capital" type="number" inputmode="decimal" min="0" step="any" value="1000"></label>
           <label>Riesgo por operación (%)<input name="risk" type="number" inputmode="decimal" min="0" max="100" step="any" value="1"></label>
           <label>Precio de entrada<input name="entry" type="number" inputmode="decimal" min="0" step="any" value="1.0670"></label>
@@ -93,11 +99,13 @@
           <dl class="pair">
             <div><dt>Arriesgas</dt><dd id="cLoss"></dd></div>
             <div><dt>Buscas ganar</dt><dd id="cGain"></dd></div>
+            <div><dt>Tamaño de posición</dt><dd id="cSize"></dd></div>
           </dl>
+          <p id="cDist"></p>
           <p id="cNote"></p>
         </div>
       </div>
-      <p class="fine">Cálculo educativo. No incluye spread, comisiones ni deslizamiento.</p>
+      <p class="fine">Cálculo educativo para cuentas en dólares. No incluye spread, comisiones ni deslizamiento. El precio de tu broker puede variar un poco, igual que el tamaño de su lote.</p>
     </div>
   </section>
 
@@ -120,7 +128,7 @@
         <h2>Así se ve una señal en el canal</h2>
         <p>Cada señal llega a Telegram con el par, la dirección, la entrada, el stop loss y los take profit. Después recibes el seguimiento hasta que se cierra.</p>
         <p>También publicamos las que tocan stop. Una pérdida controlada es parte del trabajo.</p>
-        <p class="sig-price"><strong>Q300 al mes.</strong> <a href="#precios">Ver en dólares, USDT y bitcoin</a></p>
+        <p class="sig-price"><strong><span data-signal-usd>$–</span> al mes.</strong> <a href="#precios">Ver en quetzales, USDT y bitcoin</a></p>
         <a class="btn" href="#telegram" data-telegram>Entrar al canal de señales</a>
       </div>
       <figure class="tg">
@@ -159,7 +167,7 @@
         </article>
         <article data-price="300" data-base="GTQ">
           <h3>Canal de señales</h3>
-          <p class="amount">Q300 <span>al mes</span></p>
+          <p class="amount"><b data-signal-usd>$–</b> <span>al mes</span></p>
           <dl class="conv"></dl>
           <p>Acceso al canal privado de Telegram, con señales y seguimiento.</p>
         </article>
@@ -209,6 +217,6 @@
 </footer>
 
 <div class="toast" id="toast" role="status"></div>
-<script src="script.js?v=2"></script>
+<script src="script.js?v=3"></script>
 </body>
 </html>
