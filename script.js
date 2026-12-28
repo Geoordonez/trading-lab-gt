@@ -306,6 +306,30 @@ function drawPrices(rates) {
     }).join("");
   });
 }
+// Cinta de precios en vivo, arriba de todo
+const TICKER = [["EUR", "USD"], ["GBP", "USD"], ["USD", "JPY"], ["XAU", "USD"], ["BTC", "USD"], ["ETH", "USD"], ["SOL", "USD"], ["USD", "GTQ"]].map(([b, q]) => ({ ...makePair(b, q, ""), last: 0 }));
+function drawTicker() {
+  const el = $("ticker");
+  const live = TICKER.filter((p) => priceOf(p) > 0);
+  const key = live.map((p) => p.sym).join();
+  if (el.dataset.key !== key) { // solo se arma de nuevo si cambia la lista, para no cortar el movimiento
+    el.dataset.key = key;
+    const group = `<div>${live.map((p) => `<span data-s="${p.sym}"><b>${p.sym}</b> <em></em></span>`).join("")}</div>`;
+    el.innerHTML = live.length ? `<div class="belt">${group}${group}</div>` : "";
+  }
+  for (const p of live) {
+    const price = priceOf(p), text = price.toFixed(digitsOf(p, price));
+    const dir = !p.last || p.last === price ? "" : price > p.last ? "up" : "down";
+    p.last = price;
+    el.querySelectorAll(`[data-s="${p.sym}"]`).forEach((s) => {
+      s.lastElementChild.textContent = text + (dir === "up" ? " ▲" : dir === "down" ? " ▼" : "");
+      s.className = "";
+      void s.offsetWidth;
+      s.className = dir;
+    });
+  }
+}
+
 // Tarjeta de precios del inicio: el mismo precio va pasando por cada moneda
 let flipAt = 0;
 function flipPrice() {
@@ -363,7 +387,8 @@ async function refreshRates() {
       $("rate").textContent = "No pudimos consultar el tipo de cambio. Confirma el monto por Telegram.";
     }
   }
-  await loadMetal(pair);
+  await Promise.all([loadMetal(pair), pair.base === "XAU" ? null : loadMetal(TICKER[3])]);
+  drawTicker();
   drawLive();
   calcRisk();
 }
@@ -404,6 +429,19 @@ addEventListener("resize", drawTape);
 // Pestañas: cada una tiene su enlace directo, por ejemplo #cursos o #herramientas
 const views = [...document.querySelectorAll(".view")];
 const baseTitle = document.title;
+// Línea del menú: se desliza hasta la pestaña activa o la que señala el mouse
+const navBar = document.querySelector("nav");
+const ink = navBar.querySelector(".ink");
+function moveInk(to = navBar.querySelector("[aria-current]")) {
+  if (!to) return;
+  ink.style.width = `${to.offsetWidth}px`;
+  ink.style.transform = `translateX(${to.offsetLeft}px)`;
+}
+navBar.addEventListener("pointerover", (e) => { const a = e.target.closest("a"); if (a && e.pointerType === "mouse") moveInk(a); });
+navBar.addEventListener("pointerleave", () => moveInk());
+addEventListener("resize", () => moveInk());
+document.fonts?.ready.then(() => moveInk());
+
 function showView(first) {
   const id = decodeURIComponent(location.hash.slice(1)) || "inicio";
   let view = views.find((v) => v.dataset.view === id);
@@ -415,10 +453,11 @@ function showView(first) {
     if (a.hash === `#${name}`) {
       a.setAttribute("aria-current", "page");
       const bar = a.parentElement; // en el celular el menú se desliza: deja la pestaña activa a la vista
-      bar.scrollTo({ left: a.offsetLeft - bar.offsetLeft - (bar.clientWidth - a.offsetWidth) / 2, behavior: first ? "auto" : "smooth" });
+      bar.scrollTo({ left: a.offsetLeft - (bar.clientWidth - a.offsetWidth) / 2, behavior: first ? "auto" : "smooth" });
     }
     else a.removeAttribute("aria-current");
   });
+  moveInk();
   document.title = name === "inicio" ? baseTitle : `${view.dataset.title} | Trading Lab GT`;
   if (name === "inicio") drawTape();
   if (inner && view.contains(inner)) inner.scrollIntoView();
