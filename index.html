@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Montserrat:wght@600;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=5">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -51,10 +51,25 @@
   </section>
   <section class="doors" aria-label="Secciones">
     <div class="wrap">
-      <a href="#cursos"><b>Cursos</b><span>Qué vas a estudiar, en orden, y una primera lección para probar.</span></a>
-      <a href="#senales"><b>Señales</b><span>Cómo se ve una señal en el canal de Telegram.</span></a>
-      <a href="#herramientas"><b>Herramientas</b><span>Calculadora de riesgo beneficio con todos los pares.</span></a>
-      <a href="#precios"><b>Precios</b><span>Mensualidades, formas de pago y preguntas frecuentes.</span></a>
+      <a href="#cursos">
+        <svg class="art a-candles" viewBox="0 0 200 110" aria-hidden="true"><g class="up" style="--i:0"><line x1="24" x2="24" y1="61" y2="101"/><rect x="17" y="70" width="14" height="22" rx="2"/></g><g class="up" style="--i:1"><line x1="54" x2="54" y1="49" y2="89"/><rect x="47" y="58" width="14" height="22" rx="2"/></g><g class="dn" style="--i:2"><line x1="84" x2="84" y1="53" y2="93"/><rect x="77" y="62" width="14" height="22" rx="2"/></g><g class="up" style="--i:3"><line x1="114" x2="114" y1="33" y2="75"/><rect x="107" y="42" width="14" height="24" rx="2"/></g><g class="dn" style="--i:4"><line x1="144" x2="144" y1="37" y2="71"/><rect x="137" y="46" width="14" height="16" rx="2"/></g><g class="up" style="--i:5"><line x1="174" x2="174" y1="13" y2="59"/><rect x="167" y="22" width="14" height="28" rx="2"/></g></svg>
+        <b>Cursos</b><span>Aprende en orden, desde qué es una vela hasta tu propio plan.</span>
+      </a>
+      <a href="#senales">
+        <svg class="art a-chat" viewBox="0 0 200 110" aria-hidden="true">
+          <g style="--i:0"><rect class="bub" x="14" y="8" width="128" height="42" rx="10"/><circle class="dot" cx="30" cy="22" r="4"/><rect class="ln hi" x="40" y="19" width="62" height="6" rx="3"/><rect class="ln" x="26" y="34" width="92" height="5" rx="2.5"/></g>
+          <g style="--i:1"><rect class="bub" x="14" y="58" width="164" height="42" rx="10"/><path class="tick" d="M27 78l6 6 11-12"/><text x="54" y="84">TP1 alcanzado</text></g>
+        </svg>
+        <b>Señales</b><span>Mira cómo llega una señal al canal y cómo se le da seguimiento.</span>
+      </a>
+      <a href="#herramientas">
+        <svg class="art a-ratio" viewBox="0 0 200 110" aria-hidden="true"><text x="100" y="56" text-anchor="middle">1 : 2</text><rect class="lo" x="17" y="76" width="52" height="14" rx="3"/><rect class="ga" x="75" y="75" width="108" height="16" rx="3"/></svg>
+        <b>Herramientas</b><span>Calcula riesgo, beneficio y lotes en más de 600 pares.</span>
+      </a>
+      <a href="#precios">
+        <span class="art a-price" aria-hidden="true"><em>$100</em><i id="flip">Q–</i></span>
+        <b>Precios</b><span>Mensualidades en dólares, quetzales, USDT y bitcoin, al cambio actual.</span>
+      </a>
     </div>
   </section>
   </div>
@@ -233,6 +248,6 @@
 </footer>
 
 <div class="toast" id="toast" role="status"></div>
-<script src="script.js?v=4"></script>
+<script src="script.js?v=5"></script>
 </body>
 </html>

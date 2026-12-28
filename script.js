@@ -313,12 +313,25 @@ function drawPrices(rates) {
     }
   });
 }
+// Tarjeta de precios del inicio: el mismo precio va pasando por cada moneda
+let flipAt = 0;
+function flipPrice() {
+  const vals = [...document.querySelectorAll("#precios .conv")][0].querySelectorAll("dd");
+  const el = $("flip");
+  el.classList.remove("in");
+  el.textContent = vals[flipAt % vals.length].textContent;
+  void el.offsetWidth; // reinicia la animación
+  el.classList.add("in");
+}
+setInterval(() => { if (!document.hidden) { flipAt++; flipPrice(); } }, 2400);
+
 let lastOk = 0;
 async function refreshRates() {
   try {
     const r = await getRates();
     lastOk = Date.now();
     drawPrices(r);
+    flipPrice();
     for (const [k, n] of Object.entries(r)) if (n > 0 && !(k in METALS)) usdPer[k] = 1 / n;
     const time = new Date().toLocaleTimeString("es-GT", { hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
     $("rate").textContent = `1 USD = Q${r.GTQ.toFixed(4)}. 1 BTC = ${usd(1 / r.BTC)}. Precio de mercado, actualizado a las ${time}.`;
