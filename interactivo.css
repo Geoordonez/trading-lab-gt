@@ -198,3 +198,4 @@ details p { padding: 0 1.2rem 1.2rem; animation: rise .4s ease-out; }
 .apps.method h3 { font-size: 1.25rem; margin-top: 1.2rem; }
 .apps.method article > p:not(.get) { color: var(--muted); }
 @media (max-width: 860px) { .apps.method { grid-template-columns: 1fr; } }
+#apps .apps article:nth-child(5) { grid-column: 1 / -1; }

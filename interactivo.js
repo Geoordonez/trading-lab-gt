@@ -245,8 +245,8 @@ function drawApps() {
     b.textContent = on ? "✓ Lista" : "Ya la tengo";
     b.closest("article").classList.toggle("ready", on);
   });
-  $("progTxt").textContent = owned.length === 4 ? "¡Todo listo para empezar!" : `${owned.length} de 4 listas`;
-  $("progBar").style.transform = `scaleX(${owned.length / 4})`;
+  $("progTxt").textContent = owned.length === haves.length ? "¡Todo listo para empezar!" : `${owned.length} de ${haves.length} listas`;
+  $("progBar").style.transform = `scaleX(${owned.length / haves.length})`;
 }
 haves.forEach((b, i) => b.addEventListener("click", () => {
   owned = owned.includes(i) ? owned.filter((x) => x !== i) : [...owned, i];
