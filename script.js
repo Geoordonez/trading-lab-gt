@@ -412,7 +412,11 @@ function showView(first) {
   const name = view.dataset.view;
   views.forEach((v) => v.classList.toggle("on", v === view));
   document.querySelectorAll("nav a").forEach((a) => {
-    if (a.hash === `#${name}`) a.setAttribute("aria-current", "page");
+    if (a.hash === `#${name}`) {
+      a.setAttribute("aria-current", "page");
+      const bar = a.parentElement; // en el celular el menú se desliza: deja la pestaña activa a la vista
+      bar.scrollTo({ left: a.offsetLeft - bar.offsetLeft - (bar.clientWidth - a.offsetWidth) / 2, behavior: first ? "auto" : "smooth" });
+    }
     else a.removeAttribute("aria-current");
   });
   document.title = name === "inicio" ? baseTitle : `${view.dataset.title} | Trading Lab GT`;

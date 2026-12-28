@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Montserrat:wght@600;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=6">
+<link rel="stylesheet" href="styles.css?v=7">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -27,6 +27,7 @@
       <a href="#cursos">Cursos</a>
       <a href="#senales">Señales</a>
       <a href="#herramientas">Herramientas</a>
+      <a href="#aplicaciones">Aplicaciones</a>
       <a href="#precios">Precios</a>
     </nav>
     <a class="btn btn-s" href="#telegram" data-telegram>Telegram</a>
@@ -45,7 +46,7 @@
           <a class="link" href="#cursos">Ver los cursos</a>
         </div>
       </div>
-      <img class="mark" src="img/toro.webp" alt="Logo de Trading Lab: un toro con la silueta de un oso en su lomo" width="930" height="805">
+      <div class="mark" id="bull"><img src="img/toro.webp" alt="Logo de Trading Lab: un toro con la silueta de un oso en su lomo" width="930" height="805"></div>
     </div>
     <svg class="tape" id="tape" aria-hidden="true" preserveAspectRatio="none"></svg>
   </section>
@@ -65,6 +66,10 @@
       <a href="#herramientas">
         <svg class="art a-ratio" viewBox="0 0 200 110" aria-hidden="true"><text x="100" y="56" text-anchor="middle" id="rText">1 : 2</text><rect id="rLo" class="lo" x="17" y="76" width="52" height="14" rx="3"/><rect id="rGa" class="ga" x="75" y="75" width="108" height="16" rx="3"/></svg>
         <b>Herramientas</b><span>Calcula riesgo, beneficio y lotes en más de 600 pares.</span>
+      </a>
+      <a href="#aplicaciones">
+        <svg class="art a-apps" viewBox="0 0 200 110" aria-hidden="true"><g transform="translate(22 37)"><g class="tile" style="--i:0"><rect width="36" height="36" rx="9"/><path d="M9 27V15m0-4v4m-3 2h6v7H6zM20 25V9m0-3v3m-3 2h6v10h-6zM30 21V7"/></g></g><g transform="translate(62 37)"><g class="tile" style="--i:1"><rect width="36" height="36" rx="9"/><path d="M6 25l8-9 6 5 10-13"/><path d="M23 8h7v7"/></g></g><g transform="translate(102 37)"><g class="tile" style="--i:2"><rect width="36" height="36" rx="9"/><path d="M7 28V19M15 28V12M23 28v-7M31 28V7"/></g></g><g transform="translate(142 37)"><g class="tile" style="--i:3"><rect width="36" height="36" rx="9"/><path d="M18 6l5 5-5 5-5-5zM18 20l5 5-5 5-5-5zM8 14l4 4-4 4-4-4zM28 14l4 4-4 4-4-4z"/></g></g></svg>
+        <b>Aplicaciones</b><span>Las que necesitas para empezar, con sus enlaces oficiales.</span>
       </a>
       <a href="#precios">
         <span class="art a-price" aria-hidden="true"><em>$100</em><i id="flip">Q–</i></span>
@@ -192,6 +197,38 @@
   </section>
   </div>
 
+  <div class="view" data-view="aplicaciones" data-title="Aplicaciones">
+  <section class="sec" id="apps">
+    <div class="wrap">
+      <h1 class="title" tabindex="-1">Aplicaciones para empezar</h1>
+      <p class="intro">Instala estas cuatro y tienes lo necesario para seguir los cursos. Descárgalas solo desde estos enlaces: hay copias falsas.</p>
+      <div class="apps">
+        <article>
+          <h2>MetaTrader 5</h2>
+          <p>La plataforma donde abres y cierras operaciones. Se conecta con tu broker y trae cuenta demo para practicar sin dinero real.</p>
+          <p class="get"><a href="https://www.metatrader5.com/es/download" target="_blank" rel="noopener" aria-label="MetaTrader 5, sitio oficial">Sitio oficial</a><a href="https://play.google.com/store/apps/details?id=net.metaquotes.metatrader5" target="_blank" rel="noopener" aria-label="MetaTrader 5 para Android">Android</a><a href="https://apps.apple.com/gt/app/metatrader-5/id413251709" target="_blank" rel="noopener" aria-label="MetaTrader 5 para iPhone">iPhone</a></p>
+        </article>
+        <article>
+          <h2>TradingView</h2>
+          <p>Para ver y analizar gráficas. Dibujas tendencias, soportes y resistencias, y pones alertas de precio.</p>
+          <p class="get"><a href="https://es.tradingview.com/" target="_blank" rel="noopener" aria-label="TradingView, sitio oficial">Sitio oficial</a><a href="https://play.google.com/store/apps/details?id=com.tradingview.tradingviewapp" target="_blank" rel="noopener" aria-label="TradingView para Android">Android</a><a href="https://apps.apple.com/gt/app/tradingview-bolsa/id1205990992" target="_blank" rel="noopener" aria-label="TradingView para iPhone">iPhone</a></p>
+        </article>
+        <article>
+          <h2>Myfxbook</h2>
+          <p>Para llevar el registro de tu cuenta: ganancias, pérdidas y drawdown. También tiene calendario económico.</p>
+          <p class="get"><a href="https://www.myfxbook.com/" target="_blank" rel="noopener" aria-label="Myfxbook, sitio oficial">Sitio oficial</a><a href="https://play.google.com/store/apps/details?id=com.myfxbook.forex" target="_blank" rel="noopener" aria-label="Myfxbook para Android">Android</a><a href="https://apps.apple.com/gt/app/forex-calendar-market-news/id985947299" target="_blank" rel="noopener" aria-label="Myfxbook para iPhone">iPhone</a></p>
+        </article>
+        <article>
+          <h2>Binance</h2>
+          <p>Para comprar y enviar USDT o bitcoin, dos de las formas de pago de la academia.</p>
+          <p class="get"><a href="https://www.binance.com/es" target="_blank" rel="noopener" aria-label="Binance, sitio oficial">Sitio oficial</a><a href="https://play.google.com/store/apps/details?id=com.binance.dev" target="_blank" rel="noopener" aria-label="Binance para Android">Android</a><a href="https://apps.apple.com/gt/app/binance-compra-bitcoin-crypto/id1436799971" target="_blank" rel="noopener" aria-label="Binance para iPhone">iPhone</a></p>
+        </article>
+      </div>
+      <p class="fine">Son aplicaciones de otras empresas y Trading Lab GT no está afiliada a ellas. Empieza siempre en una cuenta demo.</p>
+    </div>
+  </section>
+  </div>
+
   <div class="view" data-view="precios" data-title="Precios">
   <section class="sec" id="precios">
     <div class="wrap">
@@ -248,6 +285,7 @@
 </footer>
 
 <div class="toast" id="toast" role="status"></div>
-<script src="script.js?v=6"></script>
+<script src="script.js?v=7"></script>
+<script src="toro.js?v=7"></script>
 </body>
 </html>
