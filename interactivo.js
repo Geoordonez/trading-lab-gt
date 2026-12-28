@@ -25,8 +25,25 @@ if (!calm) {
 }
 const press = (group, on) => group.forEach((b) => b.setAttribute("aria-pressed", String(b === on)));
 
+// ---------- Quiénes somos: cada concepto se dibuja sobre el mismo gráfico ----------
+const SMC = [
+  "El precio avanza en escalones. Cuando rompe el último máximo y deja un mínimo más alto, la estructura es alcista.",
+  "Debajo de mínimos parecidos se juntan muchos stops. El precio suele ir a buscarlos antes de girar.",
+  "Es la zona de la última caída antes de un impulso fuerte. Si el precio regresa ahí, puede reaccionar.",
+  "Todo junto: barre la liquidez, impulsa con fuerza, regresa a la zona y continúa. Es la secuencia que aprendes a buscar.",
+];
+const ideas = $$("#quienes .pick");
+function showIdea(i) {
+  press(ideas, ideas[i]);
+  $("smcMsg").textContent = SMC[i];
+  $("smc").dataset.on = i;
+  for (const [el, cls] of [[$("smc"), "go"], [$("smcMsg"), "in"]]) { el.classList.remove(cls); void el.getBoundingClientRect(); el.classList.add(cls); }
+}
+ideas.forEach((b, i) => b.addEventListener("click", () => showIdea(i)));
+showIdea(0);
+
 // ---------- Cursos ----------
-const tabs = $$(".pick");
+const tabs = $$("#cursos .pick");
 function pickTab(i, focus) {
   tabs.forEach((t, k) => {
     t.setAttribute("aria-selected", String(k === i));
