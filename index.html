@@ -10,7 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Montserrat:wght@600;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=8">
+<link rel="stylesheet" href="styles.css?v=9">
+<link rel="stylesheet" href="interactivo.css?v=9">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -45,8 +46,8 @@
         <h1>Aprende a leer el mercado, suba o baje.</h1>
         <p class="lead">Trading Lab es una academia digital de trading. Tomas los cursos, recibes señales y entiendes el porqué de cada operación.</p>
         <div class="acts">
-          <a class="btn" href="#telegram" data-telegram>Entrar al Telegram</a>
-          <a class="link" href="#cursos">Ver los cursos</a>
+          <a class="btn" href="#telegram" data-telegram><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M22 3 2 10.5l6 2.2L18 6l-7.500 8.200V20l3.200-3.700 4.800 3.500z"/></svg>Entrar al Telegram</a>
+          <a class="btn alt-btn" href="#cursos">Ver los cursos</a>
         </div>
       </div>
       <div class="mark" id="bull"><img src="img/toro.webp" alt="Logo de Trading Lab: un toro con la silueta de un oso en su lomo" width="930" height="805"></div>
@@ -86,19 +87,16 @@
   <section class="sec" id="cursos">
     <div class="wrap">
       <h1 class="title" tabindex="-1">Lo que vas a estudiar</h1>
-      <p class="intro">Los cursos son en línea y siguen un orden: primero entiendes el mercado, luego operas.</p>
-      <ol class="path">
-        <li><h3>Fundamentos</h3><p>Qué es el trading, qué se opera y cómo funcionan las órdenes y las plataformas.</p></li>
-        <li><h3>Análisis técnico</h3><p>Velas, tendencias, soportes y resistencias para leer una gráfica con criterio.</p></li>
-        <li><h3>Gestión de riesgo</h3><p>Cuánto arriesgar, dónde poner el stop y cuándo es mejor no entrar.</p></li>
-        <li><h3>Plan y disciplina</h3><p>Tu propio plan de trading, tu bitácora y el control de las emociones.</p></li>
-      </ol>
-    </div>
-  </section>
-  <section class="sec alt" id="leccion">
-    <div class="wrap lesson">
+      <p class="intro">Toca un tema y pruébalo aquí mismo.</p>
+      <div class="picks" role="tablist" aria-label="Temas del curso">
+        <button class="pick" type="button" role="tab" id="tab0" aria-controls="pan0" aria-selected="true"><svg class="art a-candles" viewBox="0 0 200 110" aria-hidden="true"><g class="up" style="--i:0"><line x1="24" x2="24" y1="61" y2="101"/><rect x="17" y="70" width="14" height="22" rx="2"/></g><g class="up" style="--i:1"><line x1="54" x2="54" y1="49" y2="89"/><rect x="47" y="58" width="14" height="22" rx="2"/></g><g class="dn" style="--i:2"><line x1="84" x2="84" y1="53" y2="93"/><rect x="77" y="62" width="14" height="22" rx="2"/></g><g class="up" style="--i:3"><line x1="114" x2="114" y1="33" y2="75"/><rect x="107" y="42" width="14" height="24" rx="2"/></g><g class="dn" style="--i:4"><line x1="144" x2="144" y1="37" y2="71"/><rect x="137" y="46" width="14" height="16" rx="2"/></g><g class="up" style="--i:5"><line x1="174" x2="174" y1="13" y2="59"/><rect x="167" y="22" width="14" height="28" rx="2"/></g></svg><b>Fundamentos</b><span>Qué se opera y cómo se lee el precio.</span></button>
+        <button class="pick" type="button" role="tab" id="tab1" aria-controls="pan1" aria-selected="false"><svg class="art a-line" viewBox="0 0 200 110" aria-hidden="true"><path class="sup" d="M18 84H182"/><path class="pr" pathLength="100" d="M18 34 46 82 74 44 102 83 130 36 156 81 184 20"/></svg><b>Análisis técnico</b><span>Tendencias, soportes y resistencias.</span></button>
+        <button class="pick" type="button" role="tab" id="tab2" aria-controls="pan2" aria-selected="false"><svg class="art a-shield" viewBox="0 0 200 110" aria-hidden="true"><path class="sh" d="M100 14l34 12v26c0 22-14 36-34 46-20-10-34-24-34-46V26z"/><path class="ck" pathLength="100" d="M84 55l12 12 22-26"/></svg><b>Gestión de riesgo</b><span>Cuánto arriesgar y cuándo no entrar.</span></button>
+        <button class="pick" type="button" role="tab" id="tab3" aria-controls="pan3" aria-selected="false"><svg class="art a-list" viewBox="0 0 200 110" aria-hidden="true"><g style="--i:0"><rect class="bx" x="42" y="12" width="20" height="20" rx="5"/><path class="ck" pathLength="100" d="M47 22l4 5 8-10"/><rect class="ln" x="74" y="19" width="84" height="6" rx="3"/></g><g style="--i:1"><rect class="bx" x="42" y="45" width="20" height="20" rx="5"/><path class="ck" pathLength="100" d="M47 55l4 5 8-10"/><rect class="ln" x="74" y="52" width="62" height="6" rx="3"/></g><g style="--i:2"><rect class="bx" x="42" y="78" width="20" height="20" rx="5"/><path class="ck" pathLength="100" d="M47 88l4 5 8-10"/><rect class="ln" x="74" y="85" width="74" height="6" rx="3"/></g></svg><b>Plan y disciplina</b><span>Tu plan, tu bitácora y tus emociones.</span></button>
+      </div>
+      <div class="pan lesson" role="tabpanel" id="pan0" aria-labelledby="tab0">
       <div>
-        <h2>Tu primera lección: una vela</h2>
+        <h2>Lee una vela</h2>
         <p>Cada vela cuenta lo que hizo el precio en un período: dónde abrió, hasta dónde llegó y dónde cerró. Mueve el cierre y mira cómo cambia.</p>
         <label for="close">Precio de cierre: <output id="closeOut" for="close">106</output></label>
         <input id="close" type="range" min="90" max="110" step="1" value="106">
@@ -118,13 +116,41 @@
         </g>
         <g class="lab" id="closeLab"><text x="320" y="-3">Cierre</text><text class="num" id="closeNum" x="320" y="16"></text></g>
       </svg>
+      </div>
+      <div class="pan lesson" role="tabpanel" id="pan1" aria-labelledby="tab1" hidden>
+        <div>
+          <h2>Encuentra el soporte</h2>
+          <p>Un soporte es un nivel donde el precio deja de caer y rebota. Toca los tres puntos donde pasó.</p>
+          <p class="verdict" id="supMsg" aria-live="polite">Te faltan 3.</p>
+          <button type="button" class="btn alt-btn" id="supReset">Empezar de nuevo</button>
+        </div>
+        <svg id="supChart" viewBox="0 0 564 290"><path class="sup" id="supLine" d="M10 236H554"/><polyline class="pr" points="24,80 110,232 195,112 285,236 375,92 462,231 540,54"/><g class="hot" data-low="1" tabindex="0" role="button" aria-label="Punto 1 de la gráfica"><circle class="hit" cx="110" cy="232" r="26"/><circle class="pt" cx="110" cy="232" r="9"/></g><g class="hot" data-low="0" tabindex="0" role="button" aria-label="Punto 2 de la gráfica"><circle class="hit" cx="195" cy="112" r="26"/><circle class="pt" cx="195" cy="112" r="9"/></g><g class="hot" data-low="1" tabindex="0" role="button" aria-label="Punto 3 de la gráfica"><circle class="hit" cx="285" cy="236" r="26"/><circle class="pt" cx="285" cy="236" r="9"/></g><g class="hot" data-low="0" tabindex="0" role="button" aria-label="Punto 4 de la gráfica"><circle class="hit" cx="375" cy="92" r="26"/><circle class="pt" cx="375" cy="92" r="9"/></g><g class="hot" data-low="1" tabindex="0" role="button" aria-label="Punto 5 de la gráfica"><circle class="hit" cx="462" cy="231" r="26"/><circle class="pt" cx="462" cy="231" r="9"/></g></svg>
+      </div>
+      <div class="pan lesson" role="tabpanel" id="pan2" aria-labelledby="tab2" hidden>
+        <div>
+          <h2>Sobrevive una mala racha</h2>
+          <p>Imagina 10 pérdidas seguidas con una cuenta de $1,000. Mueve el riesgo por operación.</p>
+          <label for="streak">Riesgo por operación: <output id="streakOut" for="streak">2%</output></label>
+          <input id="streak" type="range" min="0.5" max="20" step="0.5" value="2">
+          <p class="verdict" id="streakMsg" aria-live="polite"></p>
+        </div>
+        <div class="bars" id="bars" aria-hidden="true"></div>
+      </div>
+      <div class="pan lesson" role="tabpanel" id="pan3" aria-labelledby="tab3" hidden>
+        <div>
+          <h2>¿Entras o esperas?</h2>
+          <p>Antes de cada operación, revisa tu plan. Marca lo que ya cumples.</p>
+          <div class="checks"><button type="button" class="check" aria-pressed="false"><i></i>Sé por qué quiero entrar</button><button type="button" class="check" aria-pressed="false"><i></i>Ya definí el stop loss</button><button type="button" class="check" aria-pressed="false"><i></i>Arriesgo 1% o menos de la cuenta</button><button type="button" class="check" aria-pressed="false"><i></i>Revisé si hay noticias fuertes</button><button type="button" class="check" aria-pressed="false"><i></i>No estoy operando por coraje</button></div>
+        </div>
+        <div class="gauge"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="84"/><circle id="ring" class="on" pathLength="100" cx="100" cy="100" r="84"/></svg><p id="planMsg" aria-live="polite"><b>0 de 5</b>Mejor espera</p></div>
+      </div>
     </div>
   </section>
   <section class="end" id="telegram">
     <div class="wrap">
       <h2>Empieza por el canal de Telegram</h2>
       <p>Pregunta por los cursos, resuelve tus dudas y conoce las señales.</p>
-      <a class="btn" href="#telegram" data-telegram>Entrar al Telegram</a>
+      <a class="btn" href="#telegram" data-telegram><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M22 3 2 10.5l6 2.2L18 6l-7.500 8.200V20l3.200-3.700 4.800 3.500z"/></svg>Entrar al Telegram</a>
     </div>
   </section>
   </div>
@@ -133,30 +159,21 @@
   <section class="sec" id="senales">
     <div class="wrap signals">
       <div class="sig-text">
-        <h1 class="title" tabindex="-1">Así se ve una señal en el canal</h1>
-        <p>Cada señal llega a Telegram con el par, la dirección, la entrada, el stop loss y los take profit. Después recibes el seguimiento hasta que se cierra.</p>
-        <p>También publicamos las que tocan stop. Una pérdida controlada es parte del trabajo.</p>
-        <p class="sig-price"><strong>$40 al mes.</strong> <a href="#precios">Ver en quetzales, USDT y bitcoin</a></p>
-        <a class="btn" href="#telegram" data-telegram>Entrar al canal de señales</a>
+        <h1 class="title" tabindex="-1">Vive una señal</h1>
+        <p>Elige una y mira cómo se mueve el precio mientras llegan los mensajes al canal.</p>
+        <div class="row">
+          <button type="button" class="btn alt-btn" data-play="0" aria-pressed="false">EURUSD, llega al objetivo</button>
+          <button type="button" class="btn alt-btn" data-play="1" aria-pressed="false">GBPUSD, toca el stop</button>
+        </div>
+        <svg id="sigChart" viewBox="0 0 520 270" role="img" aria-label="Gráfica de ejemplo con entrada, stop loss y take profit"></svg>
+        <div class="row">
+          <a class="btn" href="#telegram" data-telegram><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M22 3 2 10.5l6 2.2L18 6l-7.500 8.200V20l3.200-3.700 4.800 3.500z"/></svg>Entrar al canal, $40 al mes</a>
+          <a class="btn alt-btn" href="#precios">Ver en otras monedas</a>
+        </div>
       </div>
       <figure class="tg">
-        <div class="tg-top"><img src="img/toro.webp" alt="" width="44" height="38"><div><b>Trading Lab GT | Señales</b><span>canal privado</span></div></div>
-        <div class="tg-body">
-          <div class="msg" id="m1">
-            <p><b>🟢 EURUSD | COMPRA</b></p>
-            <dl><div><dt>Entrada</dt><dd>1.0670</dd></div><div><dt>Stop loss</dt><dd>1.0645</dd></div><div><dt>TP1</dt><dd>1.0695</dd></div><div><dt>TP2</dt><dd>1.0720</dd></div></dl>
-            <p>Riesgo: 1% de la cuenta</p><time>08:12</time>
-          </div>
-          <div class="msg"><blockquote><b>EURUSD | COMPRA</b>Entrada 1.0670</blockquote><p>✅ TP1 alcanzado, +25 pips. Cierra la mitad y mueve el stop a la entrada.</p><time>09:47</time></div>
-          <div class="msg"><blockquote><b>EURUSD | COMPRA</b>Entrada 1.0670</blockquote><p>✅ TP2 alcanzado, +50 pips. Operación cerrada.</p><time>11:30</time></div>
-          <div class="msg">
-            <p><b>🔴 GBPUSD | VENTA</b></p>
-            <dl><div><dt>Entrada</dt><dd>1.2775</dd></div><div><dt>Stop loss</dt><dd>1.2800</dd></div><div><dt>TP1</dt><dd>1.2750</dd></div><div><dt>TP2</dt><dd>1.2725</dd></div></dl>
-            <p>Riesgo: 1% de la cuenta</p><time>12:05</time>
-          </div>
-          <div class="msg"><blockquote><b>GBPUSD | VENTA</b>Entrada 1.2775</blockquote><p>❌ Stop alcanzado, −25 pips. Operación cerrada, pérdida de 1%.</p><time>13:22</time></div>
-          <div class="msg"><p><b>📊 Cierre del día</b></p><p>Operaciones: 2<br>Ganadas: 1<br>Perdidas: 1</p><time>16:00</time></div>
-        </div>
+        <div class="tg-top"><img src="img/toro.webp" alt="" width="44" height="38"><div><b>Trading Lab GT | Señales</b><span id="tgState">canal privado</span></div></div>
+        <div class="tg-body" id="chat" aria-live="polite"></div>
         <figcaption>Ejemplo del formato. No son señales ni resultados reales.</figcaption>
       </figure>
     </div>
@@ -170,6 +187,7 @@
       <p class="intro">Antes de entrar, revisa cuánto puedes perder y cuánto buscas ganar. Cambia los números por los de tu operación.</p>
       <div class="calc">
         <form id="calc" novalidate autocomplete="off">
+          <div class="seg" role="group" aria-label="Dirección"><button type="button" data-side="buy" aria-pressed="true">Compra</button><button type="button" data-side="sell" aria-pressed="false">Venta</button></div>
           <div class="pairbox">
             <label for="pair">Par</label>
             <input id="pair" type="text" role="combobox" aria-expanded="false" aria-controls="pairList" aria-autocomplete="list" autocapitalize="characters" spellcheck="false" placeholder="Busca: EURUSD, oro, yen, bitcoin" value="EURUSD">
@@ -178,6 +196,7 @@
           </div>
           <label>Capital de la cuenta (USD)<input name="capital" type="number" inputmode="decimal" min="0" step="any" value="1000"></label>
           <label>Riesgo por operación (%)<input name="risk" type="number" inputmode="decimal" min="0" max="100" step="any" value="1"></label>
+          <div class="seg small" role="group" aria-label="Riesgo rápido"><button type="button" data-risk="0.5">0.5%</button><button type="button" data-risk="1">1%</button><button type="button" data-risk="2">2%</button><button type="button" data-risk="5">5%</button></div>
           <label>Precio de entrada<input name="entry" type="number" inputmode="decimal" min="0" step="any" value="1.0670"></label>
           <label>Stop loss<input name="stop" type="number" inputmode="decimal" min="0" step="any" value="1.0645"></label>
           <label>Take profit<input name="target" type="number" inputmode="decimal" min="0" step="any" value="1.0720"></label>
@@ -185,6 +204,8 @@
         <div class="result">
           <p class="side" id="cSide" aria-live="polite"></p>
           <p class="ratio" id="cRatio"></p>
+          <svg id="drag" viewBox="0 0 440 240" aria-hidden="true"></svg>
+          <p class="hint">Arrastra el stop loss y el take profit.</p>
           <div class="bar" aria-hidden="true"><span id="cBarLoss"></span><span id="cBarGain"></span></div>
           <dl class="pair">
             <div><dt>Arriesgas</dt><dd id="cLoss"></dd></div>
@@ -205,26 +226,31 @@
     <div class="wrap">
       <h1 class="title" tabindex="-1">Aplicaciones para empezar</h1>
       <p class="intro">Instala estas cuatro y tienes lo necesario para seguir los cursos. Descárgalas solo desde estos enlaces: hay copias falsas.</p>
+      <div class="prog"><span id="progTxt" aria-live="polite">0 de 4 listas</span><div><i id="progBar"></i></div></div>
       <div class="apps">
         <article>
+          <svg class="art a-candles" viewBox="0 0 200 110" aria-hidden="true"><g class="up" style="--i:0"><line x1="24" x2="24" y1="61" y2="101"/><rect x="17" y="70" width="14" height="22" rx="2"/></g><g class="up" style="--i:1"><line x1="54" x2="54" y1="49" y2="89"/><rect x="47" y="58" width="14" height="22" rx="2"/></g><g class="dn" style="--i:2"><line x1="84" x2="84" y1="53" y2="93"/><rect x="77" y="62" width="14" height="22" rx="2"/></g><g class="up" style="--i:3"><line x1="114" x2="114" y1="33" y2="75"/><rect x="107" y="42" width="14" height="24" rx="2"/></g><g class="dn" style="--i:4"><line x1="144" x2="144" y1="37" y2="71"/><rect x="137" y="46" width="14" height="16" rx="2"/></g><g class="up" style="--i:5"><line x1="174" x2="174" y1="13" y2="59"/><rect x="167" y="22" width="14" height="28" rx="2"/></g></svg>
           <h2>MetaTrader 5</h2>
           <p>La plataforma donde abres y cierras operaciones. Se conecta con tu broker y trae cuenta demo para practicar sin dinero real.</p>
-          <p class="get"><a href="https://www.metatrader5.com/es/download" target="_blank" rel="noopener" aria-label="MetaTrader 5, sitio oficial">Sitio oficial</a><a href="https://play.google.com/store/apps/details?id=net.metaquotes.metatrader5" target="_blank" rel="noopener" aria-label="MetaTrader 5 para Android">Android</a><a href="https://apps.apple.com/gt/app/metatrader-5/id413251709" target="_blank" rel="noopener" aria-label="MetaTrader 5 para iPhone">iPhone</a></p>
+          <p class="get"><a href="https://www.metatrader5.com/es/download" target="_blank" rel="noopener" aria-label="MetaTrader 5, sitio oficial">Sitio oficial</a><a href="https://play.google.com/store/apps/details?id=net.metaquotes.metatrader5" target="_blank" rel="noopener" aria-label="MetaTrader 5 para Android">Android</a><a href="https://apps.apple.com/gt/app/metatrader-5/id413251709" target="_blank" rel="noopener" aria-label="MetaTrader 5 para iPhone">iPhone</a><button type="button" class="have" aria-pressed="false">Ya la tengo</button></p>
         </article>
         <article>
+          <svg class="art a-line" viewBox="0 0 200 110" aria-hidden="true"><path class="sup" d="M18 92 182 34"/><path class="pr" pathLength="100" d="M18 88 48 62 72 76 104 42 128 58 158 26 184 30"/></svg>
           <h2>TradingView</h2>
           <p>Para ver y analizar gráficas. Dibujas tendencias, soportes y resistencias, y pones alertas de precio.</p>
-          <p class="get"><a href="https://es.tradingview.com/" target="_blank" rel="noopener" aria-label="TradingView, sitio oficial">Sitio oficial</a><a href="https://play.google.com/store/apps/details?id=com.tradingview.tradingviewapp" target="_blank" rel="noopener" aria-label="TradingView para Android">Android</a><a href="https://apps.apple.com/gt/app/tradingview-bolsa/id1205990992" target="_blank" rel="noopener" aria-label="TradingView para iPhone">iPhone</a></p>
+          <p class="get"><a href="https://es.tradingview.com/" target="_blank" rel="noopener" aria-label="TradingView, sitio oficial">Sitio oficial</a><a href="https://play.google.com/store/apps/details?id=com.tradingview.tradingviewapp" target="_blank" rel="noopener" aria-label="TradingView para Android">Android</a><a href="https://apps.apple.com/gt/app/tradingview-bolsa/id1205990992" target="_blank" rel="noopener" aria-label="TradingView para iPhone">iPhone</a><button type="button" class="have" aria-pressed="false">Ya la tengo</button></p>
         </article>
         <article>
+          <svg class="art a-bars" viewBox="0 0 200 110" aria-hidden="true"><rect class="u" style="--i:0" x="28" y="70" width="15" height="24" rx="3"/><rect class="u" style="--i:1" x="53" y="54" width="15" height="40" rx="3"/><rect class="d" style="--i:2" x="78" y="76" width="15" height="18" rx="3"/><rect class="u" style="--i:3" x="103" y="42" width="15" height="52" rx="3"/><rect class="d" style="--i:4" x="128" y="64" width="15" height="30" rx="3"/><rect class="u" style="--i:5" x="153" y="18" width="15" height="76" rx="3"/></svg>
           <h2>Myfxbook</h2>
           <p>Para llevar el registro de tu cuenta: ganancias, pérdidas y drawdown. También tiene calendario económico.</p>
-          <p class="get"><a href="https://www.myfxbook.com/" target="_blank" rel="noopener" aria-label="Myfxbook, sitio oficial">Sitio oficial</a><a href="https://play.google.com/store/apps/details?id=com.myfxbook.forex" target="_blank" rel="noopener" aria-label="Myfxbook para Android">Android</a><a href="https://apps.apple.com/gt/app/forex-calendar-market-news/id985947299" target="_blank" rel="noopener" aria-label="Myfxbook para iPhone">iPhone</a></p>
+          <p class="get"><a href="https://www.myfxbook.com/" target="_blank" rel="noopener" aria-label="Myfxbook, sitio oficial">Sitio oficial</a><a href="https://play.google.com/store/apps/details?id=com.myfxbook.forex" target="_blank" rel="noopener" aria-label="Myfxbook para Android">Android</a><a href="https://apps.apple.com/gt/app/forex-calendar-market-news/id985947299" target="_blank" rel="noopener" aria-label="Myfxbook para iPhone">iPhone</a><button type="button" class="have" aria-pressed="false">Ya la tengo</button></p>
         </article>
         <article>
+          <svg class="art a-coin" viewBox="0 0 200 110" aria-hidden="true"><g class="coin"><circle cx="100" cy="55" r="36"/><path d="M100 33l9 9-9 9-9-9zM100 59l9 9-9 9-9-9zM78 46l9 9-9 9-9-9zM122 46l9 9-9 9-9-9z"/></g></svg>
           <h2>Binance</h2>
           <p>Para comprar y enviar USDT o bitcoin, dos de las formas de pago de la academia.</p>
-          <p class="get"><a href="https://www.binance.com/es" target="_blank" rel="noopener" aria-label="Binance, sitio oficial">Sitio oficial</a><a href="https://play.google.com/store/apps/details?id=com.binance.dev" target="_blank" rel="noopener" aria-label="Binance para Android">Android</a><a href="https://apps.apple.com/gt/app/binance-compra-bitcoin-crypto/id1436799971" target="_blank" rel="noopener" aria-label="Binance para iPhone">iPhone</a></p>
+          <p class="get"><a href="https://www.binance.com/es" target="_blank" rel="noopener" aria-label="Binance, sitio oficial">Sitio oficial</a><a href="https://play.google.com/store/apps/details?id=com.binance.dev" target="_blank" rel="noopener" aria-label="Binance para Android">Android</a><a href="https://apps.apple.com/gt/app/binance-compra-bitcoin-crypto/id1436799971" target="_blank" rel="noopener" aria-label="Binance para iPhone">iPhone</a><button type="button" class="have" aria-pressed="false">Ya la tengo</button></p>
         </article>
       </div>
       <p class="fine">Son aplicaciones de otras empresas y Trading Lab GT no está afiliada a ellas. Empieza siempre en una cuenta demo.</p>
@@ -237,24 +263,28 @@
     <div class="wrap">
       <h1 class="title" tabindex="-1">Precios mensuales</h1>
       <p class="intro">Pagas mes a mes, en la moneda que prefieras. Las conversiones se actualizan solas con el mercado.</p>
+      <div class="seg money" role="group" aria-label="Moneda"><button type="button" data-coin="USD" aria-pressed="true">Dólares</button><button type="button" data-coin="0" aria-pressed="false">Quetzales</button><button type="button" data-coin="1" aria-pressed="false">USDT</button><button type="button" data-coin="2" aria-pressed="false">Bitcoin</button></div>
       <div class="plans">
         <article data-price="100">
           <h3>Cursos</h3>
-          <p class="amount">$100 <span>al mes</span></p>
+          <p class="amount"><strong data-usd="$100">$100</strong> <span>al mes</span></p>
           <dl class="conv"></dl>
           <p>Para aprender desde los fundamentos y avanzar en orden.</p>
+          <a class="btn" href="#telegram" data-telegram><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M22 3 2 10.5l6 2.2L18 6l-7.500 8.200V20l3.200-3.700 4.800 3.500z"/></svg>Lo quiero</a>
         </article>
         <article data-price="40">
           <h3>Canal de señales</h3>
-          <p class="amount">$40 <span>al mes</span></p>
+          <p class="amount"><strong data-usd="$40">$40</strong> <span>al mes</span></p>
           <dl class="conv"></dl>
           <p>Acceso al canal privado de Telegram, con señales y seguimiento.</p>
+          <a class="btn" href="#telegram" data-telegram><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M22 3 2 10.5l6 2.2L18 6l-7.500 8.200V20l3.200-3.700 4.800 3.500z"/></svg>Lo quiero</a>
         </article>
         <article data-price="200">
           <h3>Clases 1 a 1</h3>
-          <p class="amount">$200 <span>al mes</span></p>
+          <p class="amount"><strong data-usd="$200">$200</strong> <span>al mes</span></p>
           <dl class="conv"></dl>
           <p>Para quien ya opera y quiere pulir temas específicos. No son clases desde cero.</p>
+          <a class="btn" href="#telegram" data-telegram><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M22 3 2 10.5l6 2.2L18 6l-7.500 8.200V20l3.200-3.700 4.800 3.500z"/></svg>Lo quiero</a>
         </article>
       </div>
       <p class="rate" id="rate">Consultando el tipo de cambio…</p>
@@ -262,7 +292,7 @@
         <h3>Formas de pago</h3>
         <ul><li>Tarjeta de crédito</li><li>Transferencia bancaria</li><li>USDT</li><li>Bitcoin</li></ul>
         <p>En esta página no se cobra nada. El pago se coordina por Telegram y ahí se confirma el monto final, porque tu banco puede usar otro tipo de cambio.</p>
-        <a class="btn" href="#telegram" data-telegram>Inscribirme por Telegram</a>
+        <a class="btn" href="#telegram" data-telegram><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M22 3 2 10.5l6 2.2L18 6l-7.500 8.200V20l3.200-3.700 4.800 3.500z"/></svg>Inscribirme por Telegram</a>
       </div>
     </div>
   </section>
@@ -288,7 +318,8 @@
 </footer>
 
 <div class="toast" id="toast" role="status"></div>
-<script src="script.js?v=8"></script>
-<script src="toro.js?v=8"></script>
+<script src="script.js?v=9"></script>
+<script src="toro.js?v=9"></script>
+<script src="interactivo.js?v=9"></script>
 </body>
 </html>
